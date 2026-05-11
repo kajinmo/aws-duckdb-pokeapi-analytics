@@ -7,5 +7,5 @@ variable "aws_region" {
 variable "project_name" {
   description = "Prefix for project resources"
   type        = string
-  default     = "pokedata"
+  default     = "pokedata-tf"
 }

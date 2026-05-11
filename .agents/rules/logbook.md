@@ -13,16 +13,17 @@ trigger: always_on
 - [x] Provisionar EC2 com Security Group (Porta 8501 e 22 liberadas).
 - [x] Configurar IAM Role (S3 Read/Write) e associar à instância EC2.
 
-### [Fase 2] Core de Ingestão e Data Freshness
-- [ ] Desenvolver classe `PokeAPIClient` com tratamento de erros.
-- [ ] Implementar lógica de `Data Freshness` usando `boto3.head_object` (TTL 10 dias).
-- [ ] Implementar persistência de JSON bruto no S3 (Camada Bronze).
-- [ ] Testar idempotência da ingestão.
+### [Fase 2] Core de Ingestão e Data Freshness (Serverless)
+- [x] Desenvolver `lambda_function.py` com lógica de requisição à PokeAPI (`requests`).
+- [x] Empacotar dependências (Layer ou Zip) para o AWS Lambda.
+- [x] Provisionar AWS Lambda e IAM Role (S3 Write) via Terraform.
+- [x] Atualizar IAM Role da EC2 para permitir invocar a Lambda (`lambda:InvokeFunction`).
+- [x] Testar idempotência da ingestão executando a Lambda manualmente.
 
 ### [Fase 3] Camada Analítica (DuckDB)
-- [ ] Configurar DuckDB com as extensões `httpfs` e `aws`.
-- [ ] Desenvolver queries SQL para leitura direta de JSON no S3.
-- [ ] Criar funções de agregação para o Dashboard.
+- [x] Configurar DuckDB com as extensões `httpfs` e `aws`.
+- [x] Desenvolver queries SQL para leitura direta de JSON no S3.
+- [x] Criar funções de agregação para o Dashboard.
 
 ### [Fase 4] App Streamlit (Multi-Page)
 - [ ] Estruturar `Home.py` e diretório `pages/`.
