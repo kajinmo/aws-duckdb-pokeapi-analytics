@@ -1,7 +1,12 @@
+import sys
+import os
+
+# Add the 'deps' directory to the Python path so Lambda can find the packaged 'requests' library
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'deps'))
+
 import json
 import requests
 import boto3
-import os
 from datetime import datetime
 
 # Environment variables from Lambda

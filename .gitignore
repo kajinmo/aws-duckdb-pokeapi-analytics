@@ -20,10 +20,4 @@ lambda_function.zip
 *.tfstate.*
 
 # Lambda Dependencies
-src/ingestion/bin/
-src/ingestion/certifi/
-src/ingestion/charset_normalizer/
-src/ingestion/idna/
-src/ingestion/requests/
-src/ingestion/urllib3/
-src/ingestion/*.dist-info/
+src/ingestion/deps/
